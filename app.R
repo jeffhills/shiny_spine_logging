@@ -9781,6 +9781,13 @@ server <- function(input, output, session) {
           importRecords(rcon = rcon_reactive$rcon, data = surgical_details_instrument, returnContent = "count")
           # print("got here too")
           
+          peri_op_date_of_surgery_df <- surgical_details_instrument %>%
+            mutate(redcap_repeat_instrument = "perioperative_data", 
+                   redcap_event_name = "surgery_arm_1") %>%
+            select(record_id, redcap_event_name, redcap_repeat_instrument, redcap_repeat_instance, dos_periop = date_of_surgery)
+          
+          importRecords(rcon = rcon_reactive$rcon, data = peri_op_date_of_surgery_df, returnContent = "count")
+          
         }else{
           tables_not_uploaded_list$surgical_details_instrument <- "surgical_details_instrument"
         }
